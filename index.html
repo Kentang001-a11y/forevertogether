@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Koko</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html,body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-family:Arial,sans-serif;
+
+}
+
+
+/* Background gradasi warna-warni */
+
+body{
+
+    background:
+    linear-gradient(
+        120deg,
+        #ff9a9e,
+        #fad0c4,
+        #a18cd1,
+        #fbc2eb,
+        #84fab0,
+        #8fd3f4
+    );
+
+    background-size:400% 400%;
+
+    animation:
+    warna 12s infinite alternate;
+
+}
+
+
+
+@keyframes warna{
+
+    0%{
+        background-position:left top;
+    }
+
+
+    100%{
+        background-position:right bottom;
+    }
+
+}
+
+
+
+
+/* Judul */
+
+.judul{
+
+    position:absolute;
+
+    top:25px;
+
+    width:100%;
+
+
+    text-align:center;
+
+
+    color:white;
+
+
+    font-size:34px;
+
+
+    font-weight:bold;
+
+
+    text-shadow:
+    0 4px 12px rgba(0,0,0,.5);
+
+
+    z-index:10;
+
+}
+
+
+
+
+
+/* GIF Peach Goma */
+
+.karakter{
+
+    position:absolute;
+
+
+    width:75vw;
+
+    max-width:350px;
+
+
+    left:50%;
+
+    top:45%;
+
+
+    transform:
+    translate(-50%,-50%);
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+/* Tombol musik */
+
+
+button{
+
+
+    position:absolute;
+
+
+    bottom:45px;
+
+
+    left:50%;
+
+
+    transform:
+    translateX(-50%);
+
+
+
+    width:80%;
+
+    max-width:320px;
+
+
+    padding:16px;
+
+
+    border:none;
+
+
+    border-radius:50px;
+
+
+    background:
+    linear-gradient(
+    45deg,
+    #ff4081,
+    #ff9800
+    );
+
+
+    color:white;
+
+
+    font-size:20px;
+
+
+    font-weight:bold;
+
+
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.3);
+
+
+
+    z-index:20;
+
+}
+
+
+
+button:active{
+
+    transform:
+    translateX(-50%)
+    scale(.95);
+
+}
+
+
+
+
+
+/* Love 3D */
+
+
+.love{
+
+
+    position:absolute;
+
+
+    top:-60px;
+
+
+    font-size:45px;
+
+
+    z-index:3;
+
+
+
+    text-shadow:
+
+    5px 5px 0 #b00020,
+
+    8px 12px 18px rgba(0,0,0,.45);
+
+
+
+    animation:
+    jatuh linear infinite;
+
+
+}
+
+
+
+
+
+@keyframes jatuh{
+
+
+0%{
+
+
+    transform:
+
+    translateY(-60px)
+    translateX(0)
+    rotateY(0deg)
+    scale(1);
+
+
+    opacity:1;
+
+}
+
+
+
+35%{
+
+
+    transform:
+
+    translateY(35vh)
+    translateX(100px)
+    rotateY(180deg)
+    scale(1.4);
+
+
+}
+
+
+
+70%{
+
+
+    transform:
+
+    translateY(75vh)
+    translateX(-100px)
+    rotateY(360deg)
+    scale(.8);
+
+
+}
+
+
+
+100%{
+
+
+    transform:
+
+    translateY(110vh)
+    translateX(80px)
+    rotateY(720deg);
+
+
+    opacity:0;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<h1 class="judul">
+❤️Untuk Koko❤️
+</h1>
+
+
+
+
+<!-- GIF asli Peach Goma -->
+
+<img
+
+src="peach-and-goma.gif"
+
+class="karakter"
+
+alt="Peach dan Goma"
+
+>
+
+
+
+
+<!-- Lagu reff -->
+
+<audio id="musik" loop>
+
+<source
+
+src="shape-of-my-heart-reff.mp3"
+
+type="audio/mpeg">
+
+</audio>
+
+
+
+
+<button onclick="putarMusik()">
+
+💗wa sayang koko💗
+
+</button>
+
+
+
+
+<script>
+
+
+// Musik mulai setelah klik
+// agar tidak diblokir browser Android
+
+
+function putarMusik(){
+
+
+let lagu =
+document.getElementById("musik");
+
+
+
+lagu.play();
+
+
+
+}
+
+
+
+
+
+// Love generator
+
+
+const warnaLove=[
+
+"#ff1744",
+"#ff4081",
+"#e040fb",
+"#7c4dff",
+"#00e5ff",
+"#00e676",
+"#ffea00",
+"#ff9100"
+
+];
+
+
+
+function buatLove(){
+
+
+let love=document.createElement("div");
+
+
+love.className="love";
+
+
+love.innerHTML="♥";
+
+
+
+love.style.left=
+
+Math.random()*100+"vw";
+
+
+
+love.style.color=
+
+warnaLove[
+
+Math.floor(
+
+Math.random()*warnaLove.length
+
+)
+
+];
+
+
+
+love.style.fontSize=
+
+(25+
+
+Math.random()*55)
+
++"px";
+
+
+
+love.style.animationDuration=
+
+(4+
+
+Math.random()*6)
+
++"s";
+
+
+
+document.body.appendChild(love);
+
+
+
+setTimeout(()=>{
+
+love.remove();
+
+},10000);
+
+
+
+}
+
+
+
+setInterval(
+
+buatLove,
+
+150
+
+);
+
+
+
+</script>
+
+
+</body>
+
+</html>
